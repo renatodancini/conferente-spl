@@ -1,0 +1,107 @@
+﻿import {test,expect} from '@playwright/test';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+test('cadastro Jumasa, NF, leitor, impressão e reimpressão Massey',async({browser})=>{
+  const page=await browser.newPage({deviceScaleFactor:3});
+  await page.addInitScript(()=>{
+    localStorage.setItem('printer-mode','agent');
+    window.jobs=[];
+    window.print=()=>window.jobs.push(document.querySelector('#print-area').textContent);
+  });
+  const password='SomenteTeste123!';
+  async function login(email){
+    await page.fill('#login-form [name=email]',email);
+    await page.fill('#login-form [name=password]',password);
+    await page.click('#login-form [type=submit]');
+    await page.waitForSelector('#workspace');
+    await page.waitForSelector('body:not([aria-busy])');
+  }
+  await page.goto('/');
+  await login('global@exemplo.com');
+  await page.selectOption('#unit-company','JUMASA');
+  await page.fill('#unit-form [name=name]','Jumasa Cascavel');
+  await page.click('#unit-form button');
+  await expect(page.locator('#toast')).toContainText('Unidade cadastrada');
+  await page.selectOption('#user-company','JUMASA');
+  await expect(page.locator('#user-unit option')).toHaveText('Jumasa Cascavel');
+  await page.fill('#user-form [name=email]','operador@jumasa.invalid');
+  await page.fill('#user-form [name=password]',password);
+  await page.click('#user-form button');
+  await expect(page.locator('#toast')).toContainText('Usuário criado');
+  await page.click('#logout');
+  await login('operador@jumasa.invalid');
+  await expect(page.locator('#maker')).toContainText('Massey Ferguson');
+  const xml=(await readFile('samples/nfe-exemplo.xml','utf8')).replace('>000123<','>1097013M1<').replace('Produto de exemplo','FILTRO DO SISTEMA HIDRÁULICO');
+  await page.locator('#xml').setInputFiles({name:'mf.xml',mimeType:'text/xml',buffer:Buffer.from(xml)});
+  await expect(page.locator('#items')).toContainText('1097013M1');
+  await page.fill('#scan-form input','1097013M1');
+  await page.press('#scan-form input','Enter');
+  await page.fill('#missing-location-form [name=message]','A-03-12');
+  await page.click('#missing-location-form [type=submit]');
+  await expect.poll(()=>page.evaluate(()=>window.jobs.length)).toBe(1);
+  await page.click('#reprint-last');
+  await expect.poll(()=>page.evaluate(()=>window.jobs.length)).toBe(2);
+  await page.click('a[href="#labels-panel"]');
+  await page.click('#preview-label');
+  await page.fill('#check-print input','1097013M1');
+  await page.press('#check-print input','Enter');
+  await expect(page.locator('#check-result')).toContainText('Leitura correta');
+  await page.click('#close-label-preview');
+  await page.keyboard.press('Escape');
+  await page.addScriptTag({url:'/vendor/zxing-browser.min.js'});
+  const job=await page.evaluate(()=>brandedLabel(lastPrintedLabel));
+  expect(job.code).toBe('1097013M1');
+  expect(job.invoice).toBe('123');
+  expect(job.company).toBe('JUMASA');
+  const layout=await page.evaluate(label=>window.conferenciaLayout(label),job);
+  await mkdir('test-results',{recursive:true});
+  await writeFile('test-results/mf.json',JSON.stringify({printer:'Microsoft Print to PDF',labels:[{...job,layout}]}));
+  await page.emulateMedia({media:'print'});
+  const label=page.locator('#print-area .print-label');
+  await expect(label).toContainText('Jumasa');
+  const size=await label.boundingBox();
+  expect(size.width).toBeCloseTo(100*96/25.4,0);
+  expect(size.height).toBeCloseTo(25*96/25.4,0);
+  const img=await label.screenshot({path:'test-results/massey-jumasa.png'});
+  const decoded=await page.evaluate(async data=>{
+    const i=new Image();i.src='data:image/png;base64,'+data;await i.decode();
+    const c=document.createElement('canvas');c.width=Math.round(i.width*.79);c.height=Math.round(i.height*.47);c.getContext('2d').drawImage(i,-Math.round(i.width*.21),-Math.round(i.height*.17));
+    return new ZXingBrowser.BrowserMultiFormatReader().decodeFromCanvas(c).getText();
+  },img.toString('base64'));
+  expect(decoded).toBe(job.code);
+  await expect(page.locator('.mag-roll').first()).toBeHidden();
+  const mag={...job,company:'MAGPARANA',dealer:'MagParaná',branch:'Maringá',code:'001606890M91',quantity:'12',widthMm:90,heightMm:25};
+  await page.emulateMedia({media:'screen'});
+  await page.evaluate(m=>{
+    user.company=m.company;
+    configureBrand();
+    window.testMag=m;
+  },mag);
+  const roll=page.locator('.mag-roll select').first();
+  await expect(roll).toBeVisible();
+  await expect(roll).toHaveValue('preprinted');
+  await expect(page.locator('#mf-size')).toBeHidden();
+  for(const mode of ['preprinted','blank']){
+    await roll.selectOption(mode);
+    await page.evaluate(()=>configureBrand());
+    await expect(roll).toHaveValue(mode);
+    await page.evaluate(()=>printLabels([window.testMag],{test:true}));
+    await page.emulateMedia({media:'print'});
+    const blank=mode==='blank';
+    await expect(label.locator('image')).toHaveCount(blank?1:0);
+    expect((await label.textContent()).includes('MAGPARANÁ')).toBe(blank);
+    const box=await label.boundingBox();
+    expect(box.width).toBeCloseTo(50*96/25.4,0);
+    expect(box.height).toBeCloseTo(30*96/25.4,0);
+    const image=await label.screenshot({path:'test-results/mag-'+mode+'.png'});
+    const result=await page.evaluate(async data=>{
+      const i=new Image();i.src='data:image/png;base64,'+data;await i.decode();
+      const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);
+      return new ZXingBrowser.BrowserMultiFormatReader().decodeFromCanvas(c).getText();
+    },image.toString('base64'));
+    expect(result).toBe(mag.code);
+    const layout=await page.evaluate(()=>conferenciaLayout(brandedLabel(window.testMag)));
+    await writeFile('test-results/mag-'+mode+'.json',JSON.stringify({printer:'Microsoft Print to PDF',labels:[{layout}]}));
+    await page.emulateMedia({media:'screen'});
+  }
+  await page.close();
+});

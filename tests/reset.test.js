@@ -1,0 +1,27 @@
+﻿import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import request from 'supertest';
+import {randomUUID} from 'node:crypto';
+process.env.TEST_DB='1';
+const {default:app}=await import('../src/app.js');
+const {migrate,query}=await import('../src/db.js');
+const {hashResetCode}=await import('../src/domain.js');
+test('temporary access requires a new password before issuing a session',async()=>{
+  await migrate();
+  const unit=randomUUID(),email='reset@example.invalid',password='test-code',newPassword=randomUUID();
+  await query('INSERT INTO conferencia.units VALUES($1,$2)',[unit,'Reset']);
+  await query("INSERT INTO conferencia.users(id,unit_id,email,password,role) VALUES($1,$2,$3,$4,'superadmin')",[randomUUID(),unit,email,await hashResetCode(password)]);
+  const agent=request.agent(app);
+  const login=body=>agent.post('/api/login').send({email,password,...body});
+  await login({password:'wrong'}).expect(401);
+  const response=await login({}).expect(200);
+  assert.equal(response.body.changeRequired,true);
+  assert.equal(response.headers['set-cookie'],undefined);
+  await agent.get('/api/state').expect(401);
+  await login({newPassword:'short'}).expect(400);
+  await login({newPassword}).expect(200,{passwordChanged:true});
+  await agent.get('/api/me').expect(401);
+  await login({}).expect(401);
+  await login({password:newPassword}).expect(200);
+  await agent.get('/api/me').expect(200);
+});

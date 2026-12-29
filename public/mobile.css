@@ -1,0 +1,108 @@
+﻿.mobile-link {display:none}
+#open-camera[hidden] {display:none}
+#open-camera {display:flex;align-items:center;justify-content:center;gap:9px;margin:14px 0;min-height:46px}
+#camera {width:min(520px,94vw);padding:20px;max-height:92dvh;overflow:auto}
+#camera::backdrop {background:#07111ee0}
+#camera h2 {font-size:19px;margin:0 0 16px}
+.viewfinder {background:#101622;border-radius:14px;overflow:hidden;position:relative}
+.viewfinder video {display:block;width:100%;max-height:55dvh;object-fit:contain}
+.viewfinder:after {content:"";position:absolute;inset:0;margin:auto;width:88%;height:2px;background:#44efd2;box-shadow:0 0 8px #44efd2}
+#camera p {line-height:1.5}
+#camera button {min-height:44px}
+@media screen and (max-width:760px) {
+  #workspace {padding:0 0 80px}
+  #workspace .sidebar {inset:auto 0 0;width:100%;height:62px;padding:5px;border-radius:0;overflow:auto}
+  .sidebar .sidebar-brand,.sidebar .sidebar-bottom,.sidebar .nav-label {display:none}
+  .sidebar .nav-links {display:flex;flex-direction:row;margin:0;width:100%;justify-content:space-around;gap:2px}
+  .sidebar .nav-item {padding:0;justify-content:center;width:44px;height:48px;flex-shrink:1}
+  #workspace header {padding:12px;min-height:58px}
+  .header-actions {flex-wrap:wrap;gap:6px}
+  #workspace main,#workspace .dashboard,#workspace .page-heading,#workspace footer {width:calc(100% - 24px);margin-inline:auto}
+  .mobile-link {display:block;text-align:center;margin:14px 12px;background:#1662ba;color:white;border-radius:12px;padding:15px;font-weight:700;text-decoration:none}
+  #conference-panel {padding:14px;scroll-margin-top:12px}
+  #conference-panel .panel-top,.toolbar,.search-row,.print-controls,#scan-form {display:flex;flex-wrap:wrap;gap:10px}
+  #conference-panel select,#conference-panel input,#conference-panel button,dialog input {min-height:44px;font-size:16px;max-width:100%;min-width:0}
+  #open-camera,#scan-form > *,#batch,.search-row > *,.print-controls label {width:100%;flex:auto}
+  #items {overflow-x:auto}
+  #toast {bottom:76px;max-width:92vw}
+  dialog {max-width:94vw;max-height:90dvh;overflow:auto}
+  dialog .actions {flex-wrap:wrap}
+  #copies-form [hidden],#missing-location-form [hidden] {display:none}
+}
+@media screen and (max-width:760px) {
+  #toast {top:auto;right:12px;left:12px;max-width:none;pointer-events:none}
+  #items table,#items tbody {display:block;min-width:0;width:100%}
+  #items thead {display:none}
+  #items tr {display:grid;grid-template-columns:1fr 1fr;border:1px solid #354359;border-radius:12px;padding:12px;margin:12px 0;gap:12px}
+  #items td {white-space:normal;overflow-wrap:anywhere;padding:0;border:0;min-width:0;text-align:left}
+  #items td:first-child,#items td:last-child,#items td:nth-child(3) {grid-column:1/-1}
+  #items td:nth-child(4) {grid-row:2;grid-column:2}
+  #items td:nth-child(2):before {content:"Previsto "}
+  #items td:nth-child(3):before {content:"Conferido "}
+  #items td:last-child:before {content:"Alocação · "}
+  #items td:before {color:#a8bdd9}
+  #items td:nth-child(3) {display:flex;align-items:center;gap:8px}
+  #items td input {flex:1}
+  #conference-panel .print-controls + .hint {display:none}
+  #conference-panel #export-conference {font-size:13px}
+}
+.conference-only #workspace :is(.sidebar,.page-heading,.mobile-link,#dashboard,#global-admin,#admin,#export-conference,.print-controls,footer),
+.conference-only #conference-panel > .hint,
+.conference-only #copies-form [hidden] {display:none!important}
+.conference-only #workspace {padding:0 0 20px}
+.conference-only #workspace main {margin-top:12px}
+.conference-only #workspace header {position:static;padding:12px}
+.conference-only #conference-panel .panel-top {margin-bottom:12px}
+.conference-only #conference-panel .toolbar {display:flex;flex-wrap:wrap;gap:8px}
+.conference-only #batch {flex:1 0 100%;min-width:0}
+.conference-only #open-camera {width:100%;min-height:52px}
+.conference-only #toast {top:auto;bottom:12px;pointer-events:none}
+.conference-only #stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.conference-only #stats .stat {padding:10px 4px;text-align:center;min-width:0}
+.conference-only #stats .stat strong {font-size:21px;margin:4px 0}
+.conference-only #stats .stat span {font-size:11px;overflow-wrap:anywhere}
+.conference-only #stats .stat em {display:none}
+#camera {width:min(96vw,980px);max-width:98vw;padding:16px;max-height:98dvh}
+#camera .viewfinder {aspect-ratio:2/1;width:100%;max-height:58dvh;cursor:crosshair;touch-action:manipulation}
+#camera video {height:100%;max-height:none;object-fit:cover}
+#camera .viewfinder:after {width:94%;animation:scan-pulse 1.15s ease-in-out infinite;pointer-events:none}
+@keyframes scan-pulse {0%,100%{opacity:1}50%{opacity:.12}}
+#camera .focusing:before {content:"";position:absolute;left:var(--fx);top:var(--fy);transform:translate(-50%,-50%);width:48px;height:48px;border:2px solid #ffe081;border-radius:10px;pointer-events:none}
+#camera .actions {display:flex;gap:10px;justify-content:flex-end;margin:0}
+#camera #torch[hidden] {display:none}
+@media (orientation:landscape) and (max-height:600px) {
+  #camera {padding:8px 14px}
+  #camera h2 {font-size:16px;margin:0 0 5px}
+  #camera .viewfinder {height:calc(96dvh - 106px);max-height:none;aspect-ratio:auto}
+  #camera p {float:left;max-width:55%;font-size:12px;line-height:1.3;margin:8px 0 0}
+  #camera .actions {margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce) {#camera .viewfinder:after {animation:none}}
+
+.conference-only [data-reprint],#mf-size[hidden]{display:none!important}#mf-size{display:flex;gap:15px;border:1px solid #536079;border-radius:10px;margin:12px 0}#maker{color:var(--muted);font-size:12px}#unit-form{flex-wrap:wrap}#unit-form label{min-width:210px}#user-form{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}#user-form select{max-width:100%}#label-preview-dialog:has(.mf-label){width:min(630px,96vw)}
+
+#camera .camera-heading,#camera #auto-beep-mode {display:flex;align-items:center;gap:8px}
+#camera .camera-heading {justify-content:space-between;margin-bottom:8px}
+#camera .camera-heading h2 {margin:0}
+#camera #auto-beep-mode {margin:0;min-height:40px;cursor:pointer;font-weight:600}
+#camera #auto-beep {width:21px;height:21px;margin:0;accent-color:#0891b2}
+#camera #manual-beep {flex:1;min-width:84px;font-size:17px;touch-action:manipulation}
+#camera #manual-beep[hidden],#camera #auto-beep-mode[hidden] {display:none}
+#camera .actions {flex-wrap:wrap;gap:6px}
+#camera .actions button {padding-inline:10px}
+@media (orientation:landscape) and (max-height:600px) {
+  #camera .viewfinder {height:calc(96dvh - 128px)}
+  #camera p {max-width:36%}
+}
+
+#install-help {max-width:min(92vw,420px);line-height:1.55;padding:22px}
+#install-help button,[data-install] {width:100%;min-height:44px}
+#account-dialog [data-install] {margin-bottom:18px}
+[data-install][hidden] {display:none!important}
+
+#camera-count:not([hidden]){display:block;padding:8px 10px;background:#132a3c;color:#85efff;border-radius:8px;font-weight:700;overflow-wrap:anywhere}
+#camera #camera-finish[hidden]{display:none}
+#camera.stock-reader p{float:none;max-width:none;margin:6px 0;font-size:13px}
+@media (orientation:landscape) and (max-height:600px){
+  #camera.stock-reader .viewfinder{height:max(94px,calc(96dvh - 188px))}
+}

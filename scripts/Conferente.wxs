@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Conferente - Impressão pelo celular" Manufacturer="Conferente"
+           Language="1046" Codepage="1252" Version="5.1.0" Scope="perUser"
+           UpgradeCode="690C7A0F-036A-4CCE-994C-B6417D4FFACF">
+    <MajorUpgrade DowngradeErrorMessage="Uma versão mais recente já está instalada." />
+    <MediaTemplate EmbedCab="yes" />
+    <Property Id="NODEEXE" Secure="yes">
+      <DirectorySearch Id="NodeDirectory" Path="[ProgramFiles64Folder]nodejs">
+        <FileSearch Id="NodeBinary" Name="node.exe" MinVersion="23.99.99.99"/>
+      </DirectorySearch>
+    </Property>
+    <Launch Condition="Installed OR NODEEXE" Message="Instale o Node.js 24 ou superior (Windows x64, pasta padrão) pelo site nodejs.org e abra este instalador novamente. Se precisar, solicite ajuda à TI."/>
+    <StandardDirectory Id="ProgramMenuFolder"/>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="InstallDir" Name="ConferenteMobile">
+        <Component Id="Connector" Guid="E61851FC-3949-42CC-B370-162EE67D267D" Bitness="always64">
+          <File Id="Agent" Source="public\print-agent\agent.mjs" />
+          <File Id="PrintDriver" Source="public\print-agent\print.ps1"/>
+          <File Id="Logo" Source="public\print-agent\massey-logo.png"/>
+          <Shortcut Id="OpenConferente" Name="Conferente - Impressão pelo celular" Directory="ProgramMenuFolder"
+                    Target="[ProgramFiles64Folder]nodejs\node.exe" Arguments="&quot;[#Agent]&quot;" WorkingDirectory="InstallDir"
+                    Description="Abra uma vez por sessão do Windows. Mantenha o conector minimizado." Show="minimized"/>
+          <RegistryValue Root="HKCU" Key="Software\Conferente\MobilePrint" Name="Version" Value="5.1.0" Type="string" KeyPath="yes"/>
+          <RemoveFolder Id="CleanDir" Directory="InstallDir" On="uninstall"/>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="Complete" Title="Impressão pelo celular">
+      <ComponentRef Id="Connector"/>
+    </Feature>
+  </Package>
+</Wix>

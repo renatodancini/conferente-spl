@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de impressão | Conferente</title>
+<link rel="stylesheet" href="/labels.css?v=20261222-chrome">
+<style>
+
+@media screen {
+ body{background:#0e1726;color:#edf4fa;font:16px/1.55 system-ui;margin:0}
+ main{max-width:740px;margin:5vh auto;padding:25px}
+ section{margin:18px 0;background:#192638;border:1px solid #374a65;border-radius:16px;padding:24px}
+ h1,h2,p{margin:0 0 14px}h1{font-size:30px}h2{font-size:20px}
+ small,a{color:#76deed}small{font-weight:700;letter-spacing:.1em}
+ button{font:inherit;font-weight:650;cursor:pointer;padding:10px 16px;border:0;border-radius:9px;margin:8px 10px 0 0;background:#6ddbed;color:#0e1726}
+ button:disabled{opacity:.45;cursor:default}
+ li{margin:10px 0}ol{padding-left:22px}
+ #status{color:#8df0da;font-weight:600}#qr{max-width:100%;margin-top:16px}
+ #print-area{display:none}#stop{background:#e2ecf5}
+}
+</style>
+<script defer src="/brands.js"></script><script defer src="/label-template.js?v=20261222-chrome"></script><script defer src="/central-edge.js?v=20261222-chrome"></script>
+</head><body>
+<main>
+<small id="branch">CONFERENTE</small>
+<h1>Impressão automática pelo celular</h1>
+<p>Depois do teste e do pareamento, cada bip válido envia uma etiqueta sem pedir cliques no PC. Mantenha esta janela aberta e o computador ligado.</p>
+<section><p role="status" id="status">Verificando a estação…</p><div id="last"></div></section>
+<section id="setup" hidden>
+<h2>Configuração inicial no PC da térmica</h2>
+<ol>
+<li>Reserve o Chrome ou Edge 144+ no Windows para a central. Peça à TI para habilitar <b>SilentPrintingEnabled</b> e confira em <b>chrome://policy</b> ou <b>edge://policy</b>. Isso afeta todos os sites e perfis desse navegador. Use o outro navegador para a conferência normal.</li>
+<li>Defina a térmica como impressora padrão, com papel de <b id="size"></b> e escala de 100%. Confira se o destino não é PDF. O navegador não permite ao site verificar o destino.</li>
+<li>Imprima uma etiqueta de teste. Se precisar clicar em “Imprimir” ou se nada sair, não ative a central. Confira a política e o driver com a TI.</li>
+</ol>
+<button id="test">Imprimir teste</button>
+<div id="verify" hidden><p>Confira a saída física. O teste não altera a contagem.</p>
+<label><input type="checkbox" id="confirmed"> A etiqueta saiu na térmica correta sem pedir confirmação.</label><br>
+<button id="activate" disabled>Ativar central e gerar QR Code</button></div>
+</section>
+<section id="running" hidden><h2>Conectar o celular uma vez</h2>
+<p>Leia o QR com a câmera do celular, entre na conta autorizada e deixe marcada a opção “Imprimir a cada bip pelo PC”. O QR vale 5 minutos. A renovação não interrompe o vínculo.</p>
+<p>Use sempre a mesma conta e o mesmo navegador. O vínculo dura até um ano e termina se você limpar os dados do navegador ou desvincular a estação.</p>
+<img id="qr" alt="Pareamento da estação" hidden>
+<p id="qr-help"></p><button id="stop">Pausar esta central</button></section>
+<a href="/" target="_blank" rel="noopener">Abrir o Conferente em outra aba</a>
+</main><div id="print-area"></div></body></html>

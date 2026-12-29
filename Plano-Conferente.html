@@ -1,0 +1,147 @@
+﻿<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Conferente | Plano de migração</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1500px;padding:3%;background:#f2f6f8;color:#163049;font:15px/1.5 Segoe UI,Arial}header,section{padding:24px;background:white;margin-bottom:18px;border-radius:12px}header{background:#11314a;color:white;border-top:6px solid #20b999}h1,h2,p{margin:6px 0 12px}h2{color:#096d66}small{letter-spacing:2px}button,select,input,textarea{padding:8px;border:1px solid #bdcbd5;border-radius:5px;background:white;color:#163049;font:inherit}button{background:#096d66;color:white;cursor:pointer}textarea{width:100%;min-width:150px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:10px;vertical-align:top;border-bottom:1px solid #dde6ed}th{background:#204661;color:white}tr:nth-child(even){background:#f4f8fa}div{overflow:auto}b{color:#087467}header b{color:#74efcf}progress{accent-color:#16ba96}#tasks td:nth-child(3){min-width:235px;width:28%}#tasks td:nth-child(5){min-width:190px}span{display:none}@media print{@page{size:A4 landscape;margin:10mm}body,section,header{padding:0;background:white;color:black}header b,th{color:black}section{break-before:page}section:first-of-type{break-before:auto}tr{break-inside:avoid}td,th{font-size:10px;padding:5px}button,select,textarea,input,progress,.controls{display:none}span{display:block;white-space:pre-wrap;overflow-wrap:anywhere}div{overflow:visible}}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}.overview article{border-top:2px solid #16a38a}.overview h2{font-size:18px}.overview ul{padding-left:18px;margin:0}
+@media print{body{font:13px/1.4 Arial}header{padding:10px 16px;background:#11314a;color:white}header p,header b{display:none}header h1{font-size:24px;margin:2px 0}th{color:white}.overview{margin-top:16px;gap:12px 24px;font:12.6px/1.38 Arial}.overview h2{font-size:16px;margin:6px 0}.overview p{margin:5px 0}section{margin-bottom:0}td,th{font-size:11px}#tasks td:nth-child(3){min-width:0}#tasks td:nth-child(5){min-width:0}#tasks{table-layout:fixed}#tasks th:nth-child(1){width:9%}#tasks th:nth-child(2){width:14%}#tasks th:nth-child(3){width:28%}#tasks th:nth-child(4){width:13%}#tasks th:nth-child(5){width:26%}}
+</style>
+<header><small>PORTAL DAS CONCESSIONÁRIAS  /  PLANO DO GP  •  V3</small><h1>Migração do Conferente</h1>Ingá Pneus · MAG Paraná · Jumasa<p>Publicar o Conferente no portal, preservar o histórico e permitir que cada filial receba, confira, identifique e exporte peças com acesso restrito à sua operação.</p><b id=count></b> <progress id=bar></progress></header>
+<section class="overview">
+<article><h2>Contexto de Negócio, Problema ou Oportunidade</h2>
+<p>O Conferente já permite importar notas fiscais, conferir peças por leitura de códigos e imprimir etiquetas. A migração para o Portal das Concessionárias oferece a oportunidade de padronizar o acesso e o acompanhamento dos recebimentos nas três empresas.</p>
+<p>As filiais usam equipamentos e etiquetas diferentes. Uma configuração única pode gerar falhas de impressão ou retrabalho. O diagnóstico deve medir o esforço atual e identificar quais ganhos dependem da migração.</p></article>
+<article><h2>Objetivos a serem Atingidos</h2>
+<ul><li>Disponibilizar o fluxo da importação da NF-e à exportação dos resultados no portal, com acesso restrito por perfil e filial.</li><li>Preservar o histórico e as conferências em aberto durante a transição.</li><li>Homologar leitores, impressoras e etiquetas em cada empresa e preparar as equipes para operar e prestar suporte.</li><li>Medir a variação do tempo de conferência e do retrabalho após a implantação.</li></ul></article>
+<article><h2>Critérios de Sucesso do Projeto</h2>
+<p><b>Homologação.</b> As três empresas assinam o aceite local com 100% dos testes aplicáveis aprovados, incluindo impressão física e isolamento dos dados por filial.</p>
+<p><b>Virada e estabilização.</b> Nenhuma diferença na conciliação e dois dias úteis consecutivos sem incidente crítico ou de alta gravidade antes da saída do suporte intensivo.</p>
+<p><b>Resultado de negócio.</b> Em D+30 de cada onda, o GP e o gestor comparam tempo médio por recebimento e retrabalho por 100 recebimentos às metas aprovadas na S2. Desvios exigem plano de ação, responsável e prazo.</p></article>
+<article><h2>Premissas do Projeto</h2>
+<p>O planejamento pressupõe disponibilidade dos KUs e suplentes, apoio de Marcos Antonio às três empresas e participação do Financeiro na validação dos ganhos. A TI deverá disponibilizar ambiente de homologação, dados de teste autorizados e equipamentos representativos de cada filial.</p>
+<p>O GP valida essas condições até o fim da S2 e ajusta o cronograma se houver pendências.</p></article>
+<article><h2>Restrições do Projeto</h2>
+<p>A construção depende das aprovações de investimento e da liberação da verba. Cada migração deve respeitar a janela autorizada pela operação e reservar tempo para retorno seguro. A estimativa exclui novas integrações com ERP e SEFAZ e movimentações de estoque.</p></article>
+<article><h2>Estratégia de Entrega</h2>
+<p>O plano prevê 12 semanas. Após diagnóstico e defesa para N1 e N2, a TI implementa o módulo e executa testes integrados. Os KUs homologam os fluxos locais antes do ensaio de virada.</p>
+<p>A proposta é iniciar pela Ingá Pneus na S9, com Marcos Antonio no piloto, seguir para a MAG na S10 e concluir com a Jumasa na S11. Cada nova onda depende da validação do primeiro turno anterior e da prontidão local. A S12 consolida o encerramento e a passagem ao suporte.</p></article>
+</section><section><h2>01 &nbsp; Mobilização e decisões</h2>
+<p><b>Proposta de 12 semanas.</b> S1 começa na abertura aprovada. Reservar S1–2 para definição e defesa do investimento perante N1 e N2, S3–5 para construção, S6 para integração, S7–8 para aceite e ensaio, S9–11 para uma virada por semana e S12 para encerramento. O GP deve confirmar capacidade, calendário, custos e janelas antes de assumir datas. Replanejar as ondas se houver bloqueio.</p>
+<table><tr><th>Interlocutor</th><th>Ação do GP nos dois primeiros dias</th><th>Compromisso esperado</th></tr>
+<tr><td>Ingá Pneus · Marcos Antonio</td><td>Confirmar agenda como KU principal, reservar o piloto e combinar demonstração para os demais KUs.</td><td>Validar Ingá, orientar William e o KU da Jumasa, apoiar triagem e viradas. Cada empresa assina seu aceite.</td></tr>
+<tr><td>MAG · William.savis</td><td>Informar que Edenilson indicou seu nome. Confirmar interesse, disponibilidade, filial e substituto.</td><td>Conduzir testes locais e validar os dois tipos de rolo aplicáveis. Indicação pendente de confirmação.</td></tr>
+<tr><td>Jumasa · Orcino</td><td>Solicitar o nome do KU que assumirá em seu lugar. Agendar transição com Marcos e obter confirmação do gestor até o fim da S1.</td><td>Orcino é o contato provisório. Registrar titular, suplente e agenda antes da homologação.</td></tr></table>
+<p><b>Governança.</b> O GP mantém o plano e reúne as frentes semanalmente para revisar avanço, custos, riscos e decisões. Em testes e viradas, realizar reunião diária de 15 minutos. Escalar impedimentos de mais de um dia útil ao patrocinador e incidentes críticos imediatamente. Mudanças de escopo exigem estimativa, impacto e aprovação registrada.</p>
+<p><b>Limites.</b> Confirmar os nomes jurídicos e as filiais. A documentação usa Jumasa e MAG Paraná. Validar a aplicação dos padrões da Ingá à Ingá Pneus. Integrações novas com ERP ou SEFAZ e movimentação de estoque ficam fora da estimativa. Decidir na S2 se o portal hospedará o módulo ou dará acesso à aplicação e se haverá mudança de banco.</p>
+</section>
+<section><h2>Defesa de investimento para N1 e N2</h2>
+<p><b>Decisão solicitada.</b> Autorizar o investimento para integrar o Conferente ao Portal das Concessionárias e implantá-lo em três empresas. O GP deverá confirmar na S1 a ordem das apresentações, as alçadas, os modelos exigidos e as datas dos fóruns. A sequência N1 → N2 é uma proposta. Se o ciclo de decisão ultrapassar a S2, ajustar as datas seguintes antes de mobilizar a construção.</p>
+<p><b>Argumento central.</b> O Conferente já realiza a conferência de peças. A defesa deve mostrar o ganho adicional de levá-lo ao portal e ampliar seu uso nas filiais. Medir se o acesso pelo portal reduz tempo de atendimento, chamados de permissão e esforço de administração. Nas unidades que ainda fazem conferência manual, medir separadamente o efeito da adoção da ferramenta.</p>
+<table><tr><th>Etapa</th><th>Material para a reunião</th><th>Resultado esperado</th></tr>
+<tr><td>N1</td><td>Apresentar problema por empresa, volumes, tempo gasto, erros, alternativas, premissas financeiras e riscos. Marcos Antonio e KUs validam os dados operacionais.</td><td>Registrar parecer, ajustes, responsáveis e condições para encaminhar a proposta.</td></tr>
+<tr><td>N2</td><td>Apresentar recomendação revisada, valor solicitado em reais, desembolso por período, custeio anual, retorno, fonte de recursos, cronograma e riscos residuais.</td><td>Registrar decisão, verba autorizada, condições, responsável pela realização dos ganhos e data da revisão.</td></tr></table>
+<h3>Memória de cálculo para o GP e o Financeiro</h3>
+<p><b>Comparação.</b> Avaliar manter a operação atual, integrar o acesso ao portal mantendo a aplicação e migrar o módulo completo. Usar o mesmo horizonte e volume por empresa. Comparar custo total, prazo, suporte e risco de parada.</p>
+<p><b>Investimento inicial.</b> Somar horas por equipe × custo por hora, equipamentos adicionais, implantação, treinamento e contingência. Apurar separadamente a variação anual de hospedagem, licenças, manutenção e suporte.</p>
+<p><b>Benefícios.</b> Multiplicar recebimentos mensais × minutos economizados por recebimento ÷ 60 para obter horas liberadas por mês. Só converter capacidade em economia financeira quando o Financeiro validar a redução de despesa. Calcular retrabalho evitado por ocorrências eliminadas × custo médio, sem repetir horas já contabilizadas.</p>
+<p><b>Retorno.</b> Ganho líquido anual = economia anual comprovável menos custo recorrente adicional anual. Prazo de retorno simples em meses = investimento inicial ÷ ganho líquido mensal positivo e estável. Se o ganho for nulo ou negativo, informar que não há retorno financeiro nessas condições. Comparar cenários conservador, provável e otimista variando adoção, tempo economizado e custos. Registrar fonte e data de cada premissa.</p>
+<p><b>Controle.</b> Se houver devolução, revisar e reapresentar. Em caso de recusa, suspender a implantação e registrar o motivo. Após a entrada em produção, comparar ganhos realizados com os aprovados na revisão de 30 dias.</p></section>
+<section><h2>02 &nbsp; Plano de execução</h2><p>Os números na coluna “Após” indicam pré-requisitos. Registre responsável nominal, data real, chamado e link do aceite em cada linha. Conclua apenas com evidência. O progresso conta atividades com peso igual.</p>
+<div class=controls><select id=filter><option value="">Todas as frentes</option></select> <select id=statusFilter><option value="">Todos os estados</option></select> <button onclick="downloadPlan()">Exportar CSV completo</button> <button onclick="saveCopy()">Salvar cópia atualizada</button> <button onclick="filter.value=statusFilter.value='';draw();window.print()">Imprimir tudo / PDF</button><p id=notice>Alterações ficam nesta sessão. Salve uma cópia atualizada antes de fechar e use a última versão como arquivo mestre. Evite dados fiscais e credenciais nas notas.</p></div>
+<div><table id=tasks><thead><tr><th>ID / Após</th><th>Semana / Frente</th><th>Atividade</th><th>Responsável</th><th>Critério de conclusão</th><th>Estado e registro</th></tr></thead><tbody id=rows></tbody></table></div></section>
+<section><h2>03 &nbsp; Critérios de liberação e retorno</h2>
+<p><b>Entrada em homologação.</b> QA entrega versão identificada, ambiente isolado, massas autorizadas e testes integrados aprovados. Cada KU executa os casos da sua empresa com usuário operacional, registra esperado, obtido, dispositivo, filial, versão, data e evidência. Toda exclusão precisa de justificativa assinada.</p>
+<p><b>Decisão por onda.</b> GP reúne gestor local, KU, TI e suporte. Exigir 100% dos casos aplicáveis aprovados, conciliação sem diferenças, restauração ensaiada, operação treinada, suporte disponível e janela de retorno confirmada. Gestor local e TI autorizam por escrito. Sem ambos, adiar. Repetir regressão afetada após cada correção.</p>
+<p><b>Interrupção.</b> Acesso indevido, perda ou duplicação de dados, divergência de saldo ou indisponibilidade do fluxo essencial sem contingência exigem bloqueio imediato. TI contém o incidente e aciona GP, gestor e Segurança se aplicável. Para falha recuperável, iniciar retorno até o fim da janela menos a duração ensaiada do retorno e a margem aprovada.</p>
+<p><b>Retorno.</b> TI interrompe gravações e filas da onda, preserva logs e extrai o delta desde o corte. Dados concilia lançamentos e etiquetas já emitidas com o KU. Reverter rota e versão, validar compatibilidade do banco e recuperar em ambiente separado se necessário. Reaplicar somente registros ausentes com controle de duplicidade. Evitar restauração global sobre outras filiais. KU testa acesso, saldo, leitura e impressão. GP comunica retomada, registra causa e exige novo ensaio antes de reagendar.</p>
+<p><b>Estabilização.</b> Proposta de cinco dias úteis monitorados por empresa. Suporte registra incidentes por filial e turno. Comparar diariamente recebimentos conferidos sobre total recebido, divergências por 100 linhas, tempo médio de conferência e pendências abertas com a referência da S2. Sair após dois dias úteis consecutivos sem falha crítica ou alta, conciliação integral e aprovação local. Prorrogar assistência se necessário.</p>
+<h2>04 &nbsp; Riscos prioritários</h2><table><tr><th>Sinal</th><th>Dono</th><th>Prevenção e resposta</th></tr>
+<tr><td>KU sem agenda na S1</td><td>GP</td><td>Reservar suplente com gestor. Escalar falta de nome e reprogramar a empresa.</td></tr>
+<tr><td>Perfil acessa outra filial</td><td>Segurança</td><td>Testar acesso direto à API. Suspender perfil, investigar e repetir matriz completa.</td></tr>
+<tr><td>Fila parada ou impressão dupla</td><td>TI local</td><td>Validar mídia física e estação reserva. Pausar fila e conferir saída antes de reimprimir.</td></tr>
+<tr><td>Histórico incompleto</td><td>Dados</td><td>Comparar inventários por filial e lote. Suspender corte e reconciliar antes de retomar.</td></tr>
+<tr><td>Portal indisponível ou sessão expirada</td><td>TI Portal</td><td>Monitorar autenticação e erros. Validar contingência com gestor e aplicar retorno se necessário.</td></tr></table>
+<p>Referências internas utilizadas na elaboração • README.md e DOCUMENTACAO.md do Conferente. Prazos, sequência e limites de decisão são propostas para validação na abertura.</p></section>
+<script id=state type=application/json>{}</script><script>
+const data=JSON.parse(document.getElementById('state').textContent),list=[]
+function add(w,f,d,a,r,e){list.push([list.length+1,w,f,d,a,r,e])}
+const base=`1|Abertura|—|Nomear patrocinador, GP, gestores, líderes de TI, QA e suporte|Patrocinador|Termo com objetivo, poderes de decisão e contatos
+1|Abertura|1|Confirmar Marcos Antonio e reservar sessões de apoio|GP|Agenda aceita e suplente identificado
+1|Abertura|1|Alinhar indicação de Edenilson com William.savis|GP|Aceite MAG e agenda registrados
+1|Abertura|1|Concluir indicação e passagem de Orcino ao novo KU|GP|Titular Jumasa confirmado pelo gestor
+1–2|Diagnóstico|2,3,4|Mapear filiais, turnos, volumes, exceções e notas em aberto|Marcos + KUs|Fluxos e amostras por empresa aprovados
+2|Diagnóstico|5|Inventariar leitores, rede, PCs, celulares, drivers, papéis e impressoras|TI local|Lista por posto com lacunas, custos e prazos
+2|Diagnóstico|5|Medir indicadores atuais e pactuar metas de negócio e desempenho|GP + gestores|Fonte, período, meta e responsável por indicador
+2|Arquitetura|5|Definir menu, domínio, sessão, autenticação, APIs e hospedagem|TI Portal|Desenho aprovado e dependências nomeadas
+2|Arquitetura|8|Mapear dados, retenção, identidades, lotes e trilhas de auditoria|Dados|Estratégia de permanência ou migração e reconciliação
+2|Arquitetura|8,9|Aprovar perfis por empresa e filial, expiração e revogação|Segurança|Matriz assinada e testes negativos definidos
+2|Abertura|6,7,9,10|Estimar horas por equipe, compras, licenças e contingência. Fixar calendário|GP|Orçamento preliminar, recursos e marcos validados para a defesa
+3|Construção|11F|Separar ambientes, configurar segredos, logs, alertas e publicação reversível|DevOps|Versão de teste publicada e reversão verificada
+3–4|Construção|12|Implementar acesso pelo portal e contexto de filial em cada requisição|TI Portal|Login, troca de unidade e saída validados
+3–4|Construção|12|Adequar importação de XML, lotes, conferência, alocações e exportação|Dev Conferente|Fluxos unitários aprovados com histórico preservado
+4–5|Construção|13,14|Configurar modelos, filas, estação móvel e pareamento por filial|Dev + TI local|Impressão de teste em cada equipamento previsto
+4–5|Construção|12|Preparar cópia segura, scripts repetíveis ou validação da base mantida|Dados|Ensaio sem duplicatas e restauração cronometrada
+5|Construção|13,14,15,16|Revisar código, executar automação e validar telemetria|QA|Versão candidata identificada e relatório de regressão
+5|Testes integrados|11F|Montar usuários, XML de teste, resultados esperados e equipamentos|QA + KUs|Massas isoladas e aprovadas por filial`
+base.split('\n').forEach(s=>add(...s.split('|')))
+const cases=[
+['Validar login, perfil de estoque, operador, troca de filial e logout','Ações restritas negadas inclusive por URL e API. Sessão encerrada sem acesso residual'],
+['Importar XML válido, repetido e inválido. Abrir lote e retomar','Uma única nota válida com itens e quantidades de origem'],
+['Ler peça conhecida, desconhecida e código com quantidade múltipla','Zeros preservados, quantidade correta e exceção sinalizada sem soma indevida'],
+['Simular falta, excesso, interrupção de rede e leitura simultânea','Divergências visíveis e nenhuma perda ou duplicação após retomada'],
+['Alterar alocação, finalizar e comparar painel, histórico e exportação','Totais e localização por item coincidem com a massa e auditoria identifica autor'],
+['Imprimir no PC e celular quando habilitado. Revogar estação e testar QR vencido','Etiqueta legível e escaneável. Um trabalho por bip móvel válido. Sem acesso após revogação']]
+cases.concat([['Simular pico acordado, queda de serviço e recuperação','Tempo dentro da meta, alertas recebidos e filas conciliadas']]).forEach(([a,e])=>add(6,'Testes integrados','17,18',a,'QA + TI',e))
+add(6,'Testes integrados','19–25','Classificar defeitos, corrigir, repetir testes e publicar versão para aceite','QA + Dev','Relatório aprovado sem falha impeditiva')
+add(7,'Preparação','26','Demonstrar fluxo e treinar KUs com exercícios de exceção','Marcos Antonio','Cada KU executou o roteiro e recebeu guia')
+const companies=['Ingá Pneus','MAG Paraná','Jumasa'],kus=['Marcos Antonio','William.savis¹','KU indicado por Orcino'],ends=[]
+companies.forEach((f,i)=>{
+let start=list.length+1
+cases.forEach(([a,e])=>add(7,f,'27',a,kus[i],e))
+add(7,f,'27',['Validar códigos reais de pneus e confirmar se o modelo Mercedes 100 × 25 mm se aplica','Testar mídia 50 × 30 mm em branco e pré-impressa. Validar modo de estação escolhido','Ajustar dimensões pelo celular e repetir em cada impressora da operação'][i],kus[i],'Amostra física aprovada, sem corte ou sobreposição, com leitura de retorno')
+add(8,f,start+'–'+list.length,'Registrar defeitos, corrigir e repetir os cenários afetados','QA + KU','Relatório por caso com evidência e versão final')
+add(8,f,list.length,'Formalizar homologação local e restrições residuais','Gestor + KU','Termo assinado com pendências menores atribuídas')
+ends.push(list.length)})
+add(8,'Preparação','26,16','Ensaiar virada e retorno por filial com conferências abertas, filas e delta','TI + Dados','Tempo limite, margem, ponto de restauração e conciliação aprovados')
+add(8,'Preparação','27','Publicar manual, canal de suporte, escalonamento e escala por turno','GP + Suporte','Plantão confirmado e chamados de teste atendidos')
+let prev
+companies.forEach((f,i)=>{
+let w=9+i
+add(w-1,f,ends[i]+',55,56','D−2 • Treinar operadores e suplentes, validar acessos e comunicar janela','KU + GP','Presença por turno e confirmação de contingência')
+add(w,f,list.length+(i?','+prev:''),'D−1 • Revisar critérios da seção 03 e autorizar início da janela','GP + gestor + TI','Ata de decisão e horário máximo de retorno')
+for(let [a,r,e] of [
+['T0 • Suspender entradas na origem, esvaziar fila e registrar notas abertas','KU + TI','Operação congelada e inventário assinado'],
+['T+ • Gerar cópia recuperável e aplicar configuração ou delta aprovado','Dados','Comparar notas, itens, quantidades, lotes, alocações e usuários sem diferenças'],
+['T+ • Ativar rota da filial, testar acesso, leitura, etiqueta e exportação','TI + KU','Teste controlado aprovado e demais filiais intactas'],
+['T+ • Decidir liberação ou executar retorno da seção 03. Comunicar resultado','Gestor + TI','Decisão registrada. Só avançar após liberação efetiva'],
+['D+1 • Acompanhar primeiro turno e conferir movimentos e filas','Suporte + KU','Sem falha alta ou crítica e autorização para próxima onda']])add(w,f,list.length,a,r,e)
+prev=list.length
+add(w+'–'+(w+1),f,prev,'D+5 • Revisar indicadores e transferir atendimento ao suporte','Gestor local','Critérios de estabilização cumpridos e aceite registrado')})
+add(12,'Encerramento','64,72,80','Revisar retenção, revogar acessos temporários e aprovar destino do legado','TI + Segurança','Histórico acessível e desativação condicionada ao fim da contingência')
+add(12,'Encerramento','81','Comparar metas, custo e prazo reais. Documentar lições e agendar revisão D+30','GP','Patrocinador aceita encerramento e responsáveis pelas pendências')
+const defesa=[
+['1','1','Confirmar rito de N1 e N2 e reservar agendas','GP + patrocinador','Alçadas, ordem, calendário e modelos confirmados'],
+['2','11A,5,7','Levantar ganhos incrementais por empresa e validar premissas','Marcos + KUs','Volumes, perdas, tempos e fontes documentados'],
+['2','11B,11','Construir defesa de investimento e comparar alternativas e cenários','GP + Financeiro','Apresentação e memória de cálculo com valor solicitado e retorno'],
+['2','11C','Apresentar defesa ao N1 e registrar parecer','Patrocinador + GP','Ata com decisão, condições e ajustes'],
+['2','11D','Incorporar ajustes e apresentar defesa ao N2','Patrocinador + GP','Decisão formal com valor e condições documentados'],
+['2','11E','Verificar aprovações exigidas e liberar orçamento para implantação','GP + Financeiro','Verba, equipe e condições confirmadas por escrito antes da construção']]
+list.splice(11,0,...defesa.map(([w,d,a,r,e],i)=>['11'+'ABCDEF'[i],w,'Investimento',d,a,r,e]))
+const by=id=>document.getElementById(id),filter=by('filter'),statusFilter=by('statusFilter'),states=['Pendente','Em curso','Bloqueada','Concluída']
+for(const f of new Set(list.map(x=>x[2])))filter.add(new Option(f,f))
+states.forEach(s=>statusFilter.add(new Option(s,s)))
+function draw(){
+let n=0,b=0;by('rows').replaceChildren()
+for(let [id,w,f,d,a,r,e] of list){
+let rec=data[id]??=['Pendente',''];n+=rec[0]===states[3];b+=rec[0]===states[2]
+if(filter.value&&filter.value!==f||statusFilter.value&&statusFilter.value!==rec[0])continue
+let tr=by('rows').insertRow()
+for(let v of [id+' • '+d,'S'+w+' · '+f,a,r.replace('¹',' (a confirmar)'),e])tr.insertCell().textContent=v
+let cell=tr.insertCell(),s=document.createElement('select'),t=document.createElement('textarea'),p=document.createElement('span')
+states.forEach(x=>s.add(new Option(x,x)));s.value=rec[0];t.value=rec[1];t.placeholder='Data, nome, evidência';s.onchange=()=>{rec[0]=s.value;draw()};(t.oninput=()=>{rec[1]=t.value;p.textContent=rec.join('\n')})();cell.append(s,t,p)}
+by('count').textContent=n+' de '+list.length+' concluídas · '+b+' bloqueadas ';by('bar').value=n/list.length}
+filter.onchange=statusFilter.onchange=draw;draw()
+function file(name,body,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click()}
+function downloadPlan(){file('Conferente.csv','\ufeff'+[['ID','Semana','Frente','Após','Atividade','Responsável','Aceite','Estado','Registro'],...list.map(x=>[...x,...data[x[0]]])].map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n'),'text/csv')}
+function saveCopy(){let doc=document.documentElement.cloneNode(true);doc.querySelector('#rows').replaceChildren();doc.querySelectorAll('select').forEach(s=>s.length=1);doc.querySelector('#state').textContent=JSON.stringify(data).replaceAll('<','\\u003c');file('Conferente-'+new Date().toISOString().slice(0,16).replace(':','h')+'.html','<!doctype html>'+doc.outerHTML,'text/html')}
+</script></html>
+
+

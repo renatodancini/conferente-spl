@@ -1,0 +1,2 @@
+ALTER TABLE conferencia.units ADD COLUMN IF NOT EXISTS company text NOT NULL DEFAULT 'INGA'
+  CHECK (company IN ('INGA','MAGPARANA','JUMASA'));

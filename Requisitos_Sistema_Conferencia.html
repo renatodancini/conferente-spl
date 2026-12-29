@@ -1,0 +1,128 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Requisitos do Sistema de Conferência</title><style>
+body{font:16px/1.65 Arial,sans-serif;color:#182333;background:#edf1f5;margin:0}main{max-width:1050px;margin:32px auto;background:white;padding:64px}h1{font-size:36px;line-height:1.2;color:#142c49}h2{margin-top:46px;border-bottom:1px solid #d5dce5;padding-bottom:10px;color:#142c49}h3{margin-top:28px}table{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0}td,th{border:1px solid #d5dce5;padding:12px;text-align:left;vertical-align:top}th{background:#183a60;color:white}tr:nth-child(even){background:#f5f7fa}.note{padding:20px;background:#fff5dc;border-left:4px solid #cf9e36}.meta{color:#637184}.tag{color:#276046;font-weight:bold}code{background:#edf1f5;padding:2px 5px}nav a{display:block;color:#164b82} @media print{body{background:white}main{margin:0;padding:0;max-width:none}h2,h3{break-after:avoid}tr{break-inside:avoid}a{color:inherit}nav{display:none}}
+</style><main>
+<p class="meta">ESPECIFICAÇÃO FUNCIONAL E TÉCNICA • VERSÃO 1.0 • 12 NOVEMBRO 2026</p>
+<h1>Requisitos do Sistema de Conferência</h1>
+<p>Levantamento para reprodução da experiência e das funcionalidades do sistema Huff Solution, disponível em <a href="https://www.huffconfront.com.br/">www.huffconfront.com.br</a>. Destinatário: Renato Dancini e equipe responsável pela análise, desenvolvimento e homologação.</p>
+<div class="note"><strong>Condição para reprodução fiel.</strong> Esta versão especifica integralmente a superfície observada da sessão autenticada na unidade Vitorino e organiza as pendências de investigação. Não constitui comprovação de acesso a todo o sistema, ao código, ao banco ou às integrações internas. A conferência com itens, as saídas impressas e os demais perfis precisam ser observados antes de aprovar uma equivalência completa.</div>
+<h2>1 Objetivo e fronteiras</h2>
+<p>Permitir que a equipe implemente uma solução equivalente para importar itens de NF-e, apoiar a conferência de inventário, manter informações de localização por código e preparar etiquetas de prateleira. A fidelidade deve abranger aparência, campos, comportamento, regras de negócio, persistência, segregação por unidade e contratos de entrada e saída.</p>
+<p>O pedido atual é um documento de requisitos. Não foi construída ou implantada uma cópia do aplicativo. Nenhum cadastro válido, importação de dados ou impressão foi realizado durante o levantamento.</p>
+<table><tr><th>Classificação</th><th>Significado</th></tr><tr><td>O — Observado</td><td>Elemento, texto ou comportamento diretamente inspecionado na interface.</td></tr><tr><td>D — Declarado na interface</td><td>Capacidade descrita pelo sistema, sem comprovação do processamento de ponta a ponta.</td></tr><tr><td>P — Proposto</td><td>Especificação recomendada para implementação; exige aprovação e não descreve necessariamente o original.</td></tr><tr><td>V — A validar</td><td>Informação necessária que não foi verificada. Impede garantir equivalência no ponto correspondente.</td></tr></table>
+<h2>2 Inventário e cobertura</h2>
+<table><tr><th>Área</th><th>Evidência</th><th>Cobertura</th></tr>
+<tr><td>Sessão autenticada</td><td>Cabeçalho exibe usuário e Unidade Vitorino; ação Sair.</td><td>O. Login, recuperação e expiração não exercitados.</td></tr>
+<tr><td>Importar NF-e</td><td>Seletor de um ou vários XML e instrução de extração de quatro campos.</td><td>O/D. Sem arquivo importado.</td></tr>
+<tr><td>Informações personalizadas</td><td>Formulário expandido, dois campos e switch habilitado.</td><td>O. Abertura e cancelamento verificados; gravação não executada.</td></tr>
+<tr><td>Importação de locações</td><td>CSV com barcode_code e custom_message.</td><td>O/D. Processamento e persistência não testados.</td></tr>
+<tr><td>Etiquetas de prateleira</td><td>Três campos, adicionar à lista, importar CSV e baixar modelo.</td><td>O. Código vazio gera “Código obrigatório”.</td></tr>
+<tr><td>Conferência</td><td>Painel com estado “Nenhum item importado”.</td><td>O. Estados com itens e conclusão indisponíveis nesta sessão.</td></tr>
+<tr><td>Exportação</td><td>Ação muda para “Exportando...” e fica desabilitada.</td><td>O. Conclusão e arquivo não confirmados.</td></tr>
+<tr><td>Outras unidades e administração</td><td>Nenhuma navegação correspondente exibida.</td><td>V. Ausência visual não comprova inexistência.</td></tr></table>
+<h2>3 Estrutura visual para reprodução</h2>
+<p>Na captura de página inteira com largura de 1.528 pixels, o aplicativo apresenta cabeçalho branco de aproximadamente 100 pixels, título à esquerda e ações à direita. O conteúdo principal ocupa aproximadamente 1.248 pixels centralizados, com coluna lateral de cerca de 294 pixels e painel à direita de cerca de 928 pixels, separados por aproximadamente 24 pixels. Essas medidas são referências da captura, não breakpoints confirmados.</p>
+<p>A coluna lateral organiza verticalmente quatro cartões: Importar NF-e (XML), Informações Personalizadas, Importação em Massa (CSV) e Etiquetas de Prateleira. O painel de conferência começa alinhado ao primeiro cartão. O rodapé exibe “Desenvolvido por”, logotipo e “Huff_Solution”. Há grande área vazia quando não existem itens.</p>
+<table><tr><th>Elemento</th><th>Referência observada</th></tr><tr><td>Tipografia</td><td>Família de sistema sans-serif. Título principal 24 px; botões 14 px. Títulos de cartões variam entre 16, 18 e 24 px.</td></tr><tr><td>Cores</td><td>Superfícies brancas, textos escuros, secundários cinza, ações principais azuis. Botão de informação personalizada rgb(0,128,255); ação Exportar com texto rgb(37,99,235).</td></tr><tr><td>Cartões e campos</td><td>Cantos arredondados, bordas claras e sombras discretas. Importação XML com cabeçalho em azul claro e caixa explicativa.</td></tr><tr><td>Identificação</td><td>Ícone de localização ao lado da unidade; identificação do usuário em área cinza clara e ícone circular amarelo.</td></tr><tr><td>Notificações</td><td>Região de notificações acessível por F8; mensagem de validação “Código obrigatório”.</td></tr></table>
+<p><strong>UI-01 — O:</strong> preservar ordem, hierarquia, rótulos e distribuição dos módulos. <strong>UI-02 — V:</strong> registrar estados carregados, erros, formulários completos e impressão com capturas de referência. <strong>UI-03 — V:</strong> validar responsividade em larguras distintas. <strong>UI-04 — V:</strong> confirmar os arquivos originais de marca e ícones antes de reproduzi-los. O elemento “Monica” e o atalho Ctrl+M aparecem na página, mas sua pertença ao produto não foi confirmada; não incorporá-los como funcionalidade sem validação.</p>
+<h2>4 Requisitos funcionais</h2>
+<table><tr><th>ID</th><th>Requisito</th><th>Base</th><th>Aceite</th></tr>
+<tr><td>RF-01</td><td>Exibir nome do sistema, unidade corrente e usuário autenticado.</td><td>O</td><td>Sessão Vitorino apresenta a mesma unidade em cabeçalho e módulos contextualizados.</td></tr>
+<tr><td>RF-02</td><td>Disponibilizar ação Sair.</td><td>O/V</td><td>Botão visível; destino e invalidação de sessão dependem de teste específico.</td></tr>
+<tr><td>RF-03</td><td>Selecionar um ou múltiplos arquivos XML de NF-e.</td><td>O</td><td>Seletor permite seleção múltipla; cancelamento não inicia importação.</td></tr>
+<tr><td>RF-04</td><td>Extrair código, descrição, quantidade e número da NF dos XML.</td><td>D</td><td>Amostras homologadas resultam nos quatro valores esperados, sem perda de códigos ou precisão.</td></tr>
+<tr><td>RF-05</td><td>Apresentar itens importados no painel de conferência.</td><td>D/V</td><td>Comparar quantidade de linhas e campos com o original após a mesma importação.</td></tr>
+<tr><td>RF-06</td><td>Exibir estado vazio com título “Nenhum item importado”.</td><td>O</td><td>Estado vazio e texto auxiliar são apresentados sem tabela populada.</td></tr>
+<tr><td>RF-07</td><td>Abrir configuração personalizada dentro do cartão.</td><td>O</td><td>Ação “Adicionar/Editar Informação” mostra campos, switch, Salvar e Cancelar.</td></tr>
+<tr><td>RF-08</td><td>Informar Código de Barras e Mensagem Personalizada.</td><td>O</td><td>Labels e placeholders correspondem aos textos catalogados.</td></tr>
+<tr><td>RF-09</td><td>Controlar Impressão habilitada.</td><td>O</td><td>Formulário recém-aberto apresenta switch marcado na sessão observada.</td></tr>
+<tr><td>RF-10</td><td>Salvar associação entre código, mensagem e configuração de impressão no contexto da unidade.</td><td>D/V</td><td>Gravar, reabrir e recarregar preserva associação; verificar escopo com outra unidade.</td></tr>
+<tr><td>RF-11</td><td>Cancelar edição personalizada e retornar ao cartão recolhido.</td><td>O</td><td>Cancelar fecha formulário e reapresenta botão de abertura.</td></tr>
+<tr><td>RF-12</td><td>Importar códigos e localizações via CSV com barcode_code e custom_message, separado por vírgula ou ponto-e-vírgula.</td><td>D</td><td>Dois arquivos equivalentes, um por separador, produzem associações equivalentes.</td></tr>
+<tr><td>RF-13</td><td>Disponibilizar Exportar Locações.</td><td>O/V</td><td>Exibir processamento com botão desabilitado; validar arquivo e conclusão com amostra de referência.</td></tr>
+<tr><td>RF-14</td><td>Preparar etiquetas avulsas de prateleira com Código, Descrição e Locação.</td><td>O/D</td><td>Campos visíveis e resultado homologado contém os três valores.</td></tr>
+<tr><td>RF-15</td><td>Impedir adição de etiqueta sem código.</td><td>O</td><td>Com campos vazios, Adicionar à lista mostra “Código obrigatório”.</td></tr>
+<tr><td>RF-16</td><td>Adicionar item manual à lista de etiquetas.</td><td>O/V</td><td>Entrada válida aparece na lista; destino, limpeza dos campos e persistência precisam de comparação.</td></tr>
+<tr><td>RF-17</td><td>Importar CSV de etiquetas no formato codigo;descricao;locacao, um registro por linha.</td><td>D</td><td>Arquivo de referência gera itens com valores preservados.</td></tr>
+<tr><td>RF-18</td><td>Disponibilizar download do modelo CSV de etiquetas.</td><td>O/V</td><td>Botão com título “Baixar modelo CSV”; homologar conteúdo, nome e codificação.</td></tr>
+<tr><td>RF-19</td><td>Gerar etiquetas de prateleira no tamanho físico de 100 × 25 mm.</td><td>D</td><td>Impressão medida em papel corresponde às dimensões; margens e layout comparados ao original.</td></tr>
+<tr><td>RF-20</td><td>Aplicar mensagem personalizada na impressão automática associada ao código.</td><td>D/V</td><td>Confirmar evento disparador, regra do switch, impressora e prevenção de duplicidade.</td></tr></table>
+<h2>5 Fluxos operacionais</h2>
+<h3>5.1 Importação e conferência</h3><p>Operador acessa sessão da unidade → seleciona um ou vários XML → sistema extrai campos declarados → itens são disponibilizados para conferência. O comportamento após a carga ainda precisa ser observado. Não está confirmado se a conferência utiliza leitor, digitação, quantidade acumulada, status, divergências, encerramento ou exportação de resultado.</p>
+<h3>5.2 Informação personalizada</h3><p>Operador abre Adicionar/Editar Informação → informa código e mensagem → define Impressão habilitada → escolhe Salvar ou Cancelar. Cancelar retorna ao estado recolhido. A gravação, a recuperação de cadastro existente e o gatilho da impressão permanecem pendentes.</p>
+<h3>5.3 Importação de locações</h3><p>Operador prepara CSV com barcode_code e custom_message → seleciona arquivo no cartão Importação em Massa → processamento deve associar os valores ao contexto da unidade conforme instrução da tela. Confirmar tratamento de código já existente, arquivo parcialmente inválido e resultado de processamento.</p>
+<h3>5.4 Etiquetas de prateleira</h3><p>Operador preenche Código do item, Descrição e Locação → adiciona à lista, ou seleciona Importar CSV com o leiaute específico de etiquetas → gera etiquetas de 100 × 25 mm. A lista após adição e os comandos de impressão precisam de inspeção com dados válidos.</p>
+<h2>6 Dicionário de dados</h2>
+<table><tr><th>Dado</th><th>Origem</th><th>Regra confirmada</th><th>Definição pendente</th></tr>
+<tr><td>Unidade</td><td>Sessão</td><td>Vitorino exibida em três áreas.</td><td>Identificador, vínculo com usuário, troca e isolamento efetivo.</td></tr>
+<tr><td>Usuário</td><td>Sessão</td><td>Identificação por endereço de e-mail no cabeçalho.</td><td>Provedor, perfis e permissões.</td></tr>
+<tr><td>Código do item</td><td>XML ou entrada manual</td><td>Extração declarada; obrigatório na adição manual de etiqueta.</td><td>Tag XML, comprimento, zeros à esquerda e equivalência com código de barras.</td></tr>
+<tr><td>Descrição</td><td>XML ou etiqueta manual</td><td>Campo e extração declarados.</td><td>Obrigatoriedade, limite e quebra em impressão.</td></tr>
+<tr><td>Quantidade</td><td>XML</td><td>Extração declarada.</td><td>Tag, unidade de medida, casas decimais e agregação.</td></tr>
+<tr><td>Número da NF</td><td>XML</td><td>Extração declarada.</td><td>Identificação única junto a série, emitente e chave.</td></tr>
+<tr><td>barcode_code</td><td>CSV de locações</td><td>Nome de coluna informado na interface.</td><td>Normalização, unicidade e chave de atualização.</td></tr>
+<tr><td>custom_message</td><td>CSV de locações</td><td>Coluna descrita para códigos e localizações.</td><td>Relação semântica entre mensagem livre e locação.</td></tr>
+<tr><td>Mensagem Personalizada</td><td>Formulário</td><td>Texto destinado à etiqueta.</td><td>Limite, caracteres, múltiplas linhas e atualização.</td></tr>
+<tr><td>Impressão habilitada</td><td>Switch</td><td>Marcado ao abrir formulário observado.</td><td>Persistência, valor padrão real e abrangência.</td></tr>
+<tr><td>codigo;descricao;locacao</td><td>CSV de etiquetas</td><td>Três colunas informadas, nesta ordem.</td><td>Cabeçalho obrigatório, encoding, aspas, linhas vazias e limite.</td></tr></table>
+<p><strong>Modelo lógico proposto — P:</strong> Unidade, Usuário, Vínculo de acesso, Lote de importação, Documento fiscal, Item de documento, Conferência, Registro de conferência, Informação por código e Item de etiqueta. Identificadores, cardinalidades e persistência devem ser ajustados após acesso ao modelo original. Não há evidência de que essas entidades correspondam a tabelas existentes.</p>
+<h2>7 Integrações e contratos</h2>
+<table><tr><th>ID</th><th>Interface</th><th>Direção e contrato conhecido</th><th>Confirmações necessárias</th></tr>
+<tr><td>INT-01</td><td>Arquivo NF-e</td><td>Arquivo do operador → aplicativo. XML; múltiplos arquivos.</td><td>Versões aceitas, nfeProc versus NFe, namespaces, cancelamentos, tags, limites e duplicidades.</td></tr>
+<tr><td>INT-02</td><td>Arquivo de locações</td><td>CSV → aplicativo. barcode_code e custom_message; vírgula ou ponto-e-vírgula.</td><td>Encoding, aspas, BOM, obrigatoriedade de cabeçalho, upsert, transação e relatório de rejeição.</td></tr>
+<tr><td>INT-03</td><td>Arquivo de etiquetas</td><td>CSV → lista de etiquetas. codigo;descricao;locacao.</td><td>Mesmo conjunto de regras de interpretação, limites e validações.</td></tr>
+<tr><td>INT-04</td><td>Exportação de locações</td><td>Aplicativo → arquivo. Ação disponível.</td><td>Extensão, colunas, ordenação, unidade, filtros e reimportação.</td></tr>
+<tr><td>INT-05</td><td>Impressão</td><td>Aplicativo → saída de etiqueta. Tamanho declarado de prateleira 100 × 25 mm.</td><td>Diálogo do navegador, PDF, agente local, protocolo, impressora, resolução e quantidade de vias.</td></tr>
+<tr><td>INT-06</td><td>Autenticação e persistência</td><td>Sessão autenticada observada; contratos técnicos desconhecidos.</td><td>Provedor, API, banco, autorização, expiração e armazenamento.</td></tr></table>
+<p>Não foi identificada evidência de integração direta com LINX, SAP, SEFAZ, API de terceiros ou serviço de impressão específico. Arquivo fiscal importado não comprova consulta à SEFAZ. Endpoints, verbos HTTP, payloads, webhooks, credenciais e tecnologia do banco não podem ser deduzidos da aparência.</p>
+<p><strong>Ficha obrigatória por integração — P:</strong> origem, destino, responsável, finalidade, gatilho, frequência, protocolo, autenticação sem registrar segredos, schema versionado, mapeamento campo a campo, timeout, retentativas, idempotência, erros, correlação, logs, limites, ambiente de teste e cenário de reconciliação.</p>
+<h2>8 Regras e exceções</h2>
+<p><strong>RN-01 — O:</strong> código vazio impede adicionar etiqueta e apresenta mensagem específica. <strong>RN-02 — D:</strong> locações e mensagens são contextualizadas pela unidade. <strong>RN-03 — D:</strong> os dois CSV têm leiautes distintos e não devem ser tratados como um único contrato sem validação. <strong>RN-04 — D:</strong> o seletor XML aceita múltiplos arquivos. <strong>RN-05 — O:</strong> durante exportação, o botão é desabilitado.</p>
+<p><strong>Regras propostas para homologação — P:</strong> preservar códigos como texto; tratar entrada não confiável como dados; informar arquivo e linha de erros; evitar importação duplicada sem decisão explícita; validar XML sem resolução insegura de entidades externas; não executar conteúdo de CSV; definir política para células interpretáveis como fórmulas em exportações; assegurar recuperação após falha. Essas regras devem ser aprovadas como requisitos da nova solução, sem atribuí-las ao original.</p>
+<h2>9 Requisitos não funcionais propostos</h2>
+<table><tr><th>ID</th><th>Requisito P</th><th>Critério de homologação</th></tr>
+<tr><td>RNF-01</td><td>Autorização por usuário e unidade no servidor.</td><td>Usuário de uma unidade não consulta nem altera dados de outra sem permissão.</td></tr>
+<tr><td>RNF-02</td><td>Proteção de sessão e tráfego.</td><td>HTTPS, sessão expirada rejeitada e ausência de segredos no cliente ou documento.</td></tr>
+<tr><td>RNF-03</td><td>Auditoria de alterações e importações.</td><td>Registrar usuário, unidade, data, operação, resultado e correlação, com retenção aprovada.</td></tr>
+<tr><td>RNF-04</td><td>Recuperação de dados persistidos.</td><td>Backup e restauração testados com RPO e RTO definidos pelo negócio.</td></tr>
+<tr><td>RNF-05</td><td>Desempenho mensurável.</td><td>Definir volumes reais e metas de percentil de resposta antes de estimar capacidade.</td></tr>
+<tr><td>RNF-06</td><td>Acessibilidade e operação por teclado.</td><td>Labels, foco visível, ordem de tabulação e anúncio de erro verificados.</td></tr>
+<tr><td>RNF-07</td><td>Compatibilidade de impressão.</td><td>Homologar navegador, sistema operacional, modelo de impressora, mídia e escala.</td></tr>
+<tr><td>RNF-08</td><td>Observabilidade e tratamento de falhas.</td><td>Falhas identificáveis sem processamento indefinido; logs sem dados secretos.</td></tr></table>
+<h2>10 Matriz de testes</h2>
+<table><tr><th>Teste</th><th>Cenário e resultado esperado</th><th>Vínculo</th></tr>
+<tr><td>CT-01</td><td>Sessão válida mostra usuário e unidade coerentes.</td><td>RF-01</td></tr>
+<tr><td>CT-02</td><td>Importar XML único e conferir quatro campos contra documento de referência.</td><td>RF-03 a 05</td></tr>
+<tr><td>CT-03</td><td>Importar múltiplos XML e verificar processamento de cada arquivo.</td><td>RF-03 a 05</td></tr>
+<tr><td>CT-04</td><td>XML inválido, versão diferente e arquivo repetido: comparar resposta com original.</td><td>INT-01 / V</td></tr>
+<tr><td>CT-05</td><td>Abrir formulário, verificar switch inicial, cancelar e verificar recolhimento.</td><td>RF-07 a 11</td></tr>
+<tr><td>CT-06</td><td>Salvar e atualizar mensagem; reabrir e recarregar confirmando persistência.</td><td>RF-10 / V</td></tr>
+<tr><td>CT-07</td><td>Importar CSV de locações em ambos os separadores e comparar associações.</td><td>RF-12</td></tr>
+<tr><td>CT-08</td><td>Exportar locações, inspecionar arquivo e comparar com cadastros de origem.</td><td>RF-13</td></tr>
+<tr><td>CT-09</td><td>Adicionar etiqueta vazia apresenta “Código obrigatório”.</td><td>RF-15 / executado</td></tr>
+<tr><td>CT-10</td><td>Adicionar etiqueta válida e importar CSV equivalente; comparar resultados.</td><td>RF-14,16,17</td></tr>
+<tr><td>CT-11</td><td>Baixar modelo e reimportá-lo com preenchimento homologado.</td><td>RF-18</td></tr>
+<tr><td>CT-12</td><td>Medir etiqueta impressa, legibilidade e dados, sem redimensionamento automático.</td><td>RF-19</td></tr>
+<tr><td>CT-13</td><td>Validar impressão habilitada e desabilitada após evento disparador confirmado.</td><td>RF-20</td></tr>
+<tr><td>CT-14</td><td>Comparar fluxo completo de conferência, divergência, conclusão e reabertura.</td><td>Pendente de especificação</td></tr>
+<tr><td>CT-15</td><td>Validar outra unidade, perfil restrito e acesso negado.</td><td>RNF-01 / V</td></tr>
+<tr><td>CT-16</td><td>Executar comparação visual com viewport, dados e estado idênticos.</td><td>UI-01 a 04</td></tr></table>
+<h2>11 Pendências para completar a equivalência</h2>
+<table><tr><th>Prioridade</th><th>Evidência necessária</th><th>Resultado esperado</th></tr>
+<tr><td>Crítica</td><td>Ambiente de homologação com XML válidos e itens carregados.</td><td>Mapear colunas, leitura, quantidades, status, divergências e fechamento.</td></tr>
+<tr><td>Crítica</td><td>Acesso autorizado ao repositório e contratos de integração ou documentação do fornecedor.</td><td>Confirmar persistência, regras internas, APIs e serviços externos.</td></tr>
+<tr><td>Crítica</td><td>Amostras de etiquetas e configuração de impressão.</td><td>Reproduzir layout físico, gatilho e mecanismo de impressão.</td></tr>
+<tr><td>Alta</td><td>Perfis e unidades adicionais; login e administração.</td><td>Completar navegação e matriz de permissões.</td></tr>
+<tr><td>Alta</td><td>CSV reais de entrada e saída e modelo baixado.</td><td>Fechar contratos e política de atualização.</td></tr>
+<tr><td>Alta</td><td>Teste controlado de gravação e nova sessão.</td><td>Confirmar persistência e escopo por unidade.</td></tr>
+<tr><td>Alta</td><td>Diagnóstico da exportação que permaneceu processando nas observações.</td><td>Distinguir latência, ausência de dados e falha.</td></tr>
+<tr><td>Média</td><td>Volumes, concorrência, disponibilidade e retenção.</td><td>Definir metas não funcionais e dimensionamento.</td></tr></table>
+<h2>12 Critérios para aprovação da cópia fiel</h2>
+<p>Aprovar equivalência apenas após todos os requisitos observados e declarados serem confrontados com o original em dados de referência, todas as pendências críticas terem evidência e os cenários de conferência e impressão passarem de ponta a ponta. Requisitos propostos devem ter aprovação explícita do negócio. Diferenças intencionais precisam ser registradas, em vez de tratadas como comportamento original.</p>
+<p>Entregáveis técnicos para esse aceite: catálogo de telas e estados; matriz de permissões; contratos de integração; modelo de dados validado; mapa de regras; conjunto de arquivos de referência; comparativo visual; evidências de impressão; resultado dos testes; registro de divergências aceitas.</p>
+<h2>13 Registro de evidências e inconsistências</h2>
+<table><tr><th>Ref</th><th>Evidência de 12 novembro 2026</th></tr><tr><td>E-01</td><td>Página autenticada em https://www.huffconfront.com.br/, título Huff Solution, Unidade Vitorino.</td></tr><tr><td>E-02</td><td>Leitura da página, inspeção dos controles e captura visual integral.</td></tr><tr><td>E-03</td><td>Formulário personalizado aberto; Código de Barras, Mensagem Personalizada, Impressão habilitada marcada, Salvar e Cancelar.</td></tr><tr><td>E-04</td><td>Cancelamento retorna ao estado recolhido.</td></tr><tr><td>E-05</td><td>Adicionar à lista sem dados apresenta “Código obrigatório”.</td></tr><tr><td>E-06</td><td>Exportar Locações muda para Exportando... desabilitado e permanece assim na observação subsequente; não há confirmação de conclusão.</td></tr></table>
+<p><strong>INC-01:</strong> estado vazio instrui “Importe uma planilha Excel para começar a conferência”, embora a entrada visível seja XML. Não especificar importador Excel como existente com base nesse texto isolado.</p>
+<p><strong>INC-02:</strong> “Código do item”, “Código de Barras” e barcode_code podem representar identificadores diferentes. Confirmar relação antes de unificar dados.</p>
+<p><strong>INC-03:</strong> o termo custom_message é apresentado em importação de localizações. Confirmar se locação é armazenada como mensagem ou se há entidades distintas.</p>
+<p class="meta">Documento preparado para levantamento e validação técnica. A versão de implantação deverá substituir cada pendência por regra aprovada e evidência rastreável.</p>
+</main></html>

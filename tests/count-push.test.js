@@ -1,0 +1,35 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import request from 'supertest';
+import {randomUUID,randomBytes} from 'node:crypto';
+import {generateRequestDetails,generateVAPIDKeys} from 'web-push';
+process.env.TEST_DB='1';
+process.env.NFE_IDENTITY_HMAC_KEY='ab'.repeat(32);
+const {default:app}=await import('../src/app.js');
+const {migrate,query}=await import('../src/db.js');
+const {hashPassword}=await import('../src/domain.js');
+const {notifyCounters}=await import('../src/count-push.js');
+test('push is opt-in, encrypted and limited to participants',async()=>{
+  await migrate();
+  const unit=randomUUID(),user=randomUUID(),password='SomenteTeste123!',email='teste@push.invalid';
+  await query("INSERT INTO conferencia.units(id,name) VALUES($1,'Teste')",[unit]);
+  await query("INSERT INTO conferencia.users(id,unit_id,email,password,role) VALUES($1,$2,$3,$4,'operator')",[user,unit,email,await hashPassword(password)]);
+  const agent=request.agent(app);
+  await agent.post('/api/login').send({email,password}).expect(200);
+  const sub={endpoint:'https://fcm.googleapis.com/fcm/send/test',keys:{p256dh:generateVAPIDKeys().publicKey,auth:randomBytes(16).toString('base64url')}};
+  await agent.post('/api/count-push').send({...sub,endpoint:'https://example.invalid/'}).expect(400);
+  await agent.post('/api/count-push').set('X-Conference-Only','1').send(sub).expect(200);
+  let sent=0;
+  const id=randomUUID();
+  const localSend=async(s,p,o)=>{
+    const encrypted=generateRequestDetails(s,p,o);
+    assert.ok(encrypted.body.length>0);
+    assert.equal(JSON.parse(p).id,id);
+    sent++;
+  };
+  assert.equal(await notifyCounters(id,[randomUUID()],localSend),0);
+  assert.equal(await notifyCounters(id,[user],localSend),1);
+  assert.equal(sent,1);
+  await notifyCounters(id,[user],async()=>{throw {statusCode:410};});
+  assert.equal(await notifyCounters(id,[user],localSend),0);
+});

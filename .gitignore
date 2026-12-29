@@ -1,0 +1,11 @@
+node_modules/
+.env
+.vercel/
+data/
+coverage/
+test-results/
+playwright-report/
+playwright-results/
+supabase/.temp/
+supabase/.branches/
+supabase/.env

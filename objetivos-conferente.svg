@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Objetivos a serem atingidos pelo Conferente</title>
+  <desc id="descricao">Padronizar o recebimento nas filiais, reduzir erros e retrabalho, agilizar a disponibilização das peças e dar visibilidade às pendências.</desc>
+  <rect width="800" height="560" rx="24" fill="#101b2d"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="48" y="72" fill="#f8fafc" font-size="36" font-weight="700">Objetivos a serem atingidos</text>
+    <text x="48" y="105" fill="#adbed4" font-size="21">Conferente · Recebimento de peças nas filiais</text>
+    <g fill="#1a2940">
+      <rect x="48" y="136" width="704" height="87" rx="14"/>
+      <rect x="48" y="236" width="704" height="87" rx="14"/>
+      <rect x="48" y="336" width="704" height="87" rx="14"/>
+      <rect x="48" y="436" width="704" height="87" rx="14"/>
+    </g>
+    <g fill="#58d3e8">
+      <circle cx="73" cy="168" r="5"/>
+      <circle cx="73" cy="268" r="5"/>
+      <circle cx="73" cy="368" r="5"/>
+      <circle cx="73" cy="468" r="5"/>
+    </g>
+    <g fill="#f8fafc" font-size="23" font-weight="600">
+      <text x="94" y="175">Padronizar o recebimento</text>
+      <text x="94" y="275">Reduzir erros e retrabalho</text>
+      <text x="94" y="375">Agilizar a liberação das peças</text>
+      <text x="94" y="475">Dar visibilidade às pendências</text>
+    </g>
+    <g fill="#c4d2e4" font-size="18">
+      <text x="94" y="202">Adotar um processo comum de conferência entre filiais.</text>
+      <text x="94" y="302">Identificar diferenças entre o faturado e o recebido.</text>
+      <text x="94" y="402">Orientar a armazenagem e disponibilizar as peças no estoque.</text>
+      <text x="94" y="502">Acompanhar as conferências e priorizar as divergências.</text>
+    </g>
+  </g>
+</svg>

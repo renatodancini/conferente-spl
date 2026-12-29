@@ -1,0 +1,16 @@
+process.env.TEST_DB='1';
+process.env.NFE_IDENTITY_HMAC_KEY='a1'.repeat(32);
+const port=process.env.E2E_PORT || 3100;
+process.env.APP_URL=`http://localhost:${port}`;
+const {migrate,query}=await import('../src/db.js');
+const {hashPassword}=await import('../src/domain.js');
+const {randomUUID}=await import('node:crypto');
+const {default:app}=await import('../src/app.js');
+await migrate();
+const unit=randomUUID();
+await query('INSERT INTO conferencia.units VALUES($1,$2)',[unit,'Vitorino']);
+await query('INSERT INTO conferencia.users(id,unit_id,email,password,role) VALUES($1,$2,$3,$4,$5)',[randomUUID(),unit,'teste@exemplo.com',await hashPassword('SomenteTeste123!'),'admin']);
+await query('INSERT INTO conferencia.users(id,unit_id,email,password,role) VALUES($1,$2,$3,$4,$5)',[randomUUID(),unit,'global@exemplo.com',await hashPassword('SomenteTeste123!'),'superadmin']);
+await query('INSERT INTO conferencia.users(id,unit_id,email,password,role) VALUES($1,$2,$3,$4,$5)',['2e60c3e1-8e58-40e2-a8de-cd7a302ff981',unit,'admin@conferencia.local',await hashPassword('SomenteTeste123!'),'superadmin']);
+await query('INSERT INTO conferencia.users(id,unit_id,email,password,role) VALUES($1,$2,$3,$4,$5)',['3a059139-b8d3-4937-bfa6-428cdd9d65d3',unit,'marco.antonio@ingaveiculos.com.br',await hashPassword('SomenteTeste123!'),'superadmin']);
+app.listen(port);

@@ -1,0 +1,92 @@
+import {test,expect} from '@playwright/test';
+
+test('perfil exclusivo, simulacao pelo admin e contagem real isolada',async({browser})=>{
+  const password='SomenteTeste123!',email='contador-exclusivo@exemplo.com';
+  async function login(mail,mobile){
+    const page=await browser.newPage(mobile?{viewport:{width:390,height:844},hasTouch:true,userAgent:'Mobile Android'}:{});
+    await page.goto('/');
+    await page.fill('#login-form [name=email]',mail);
+    await page.fill('#login-form [name=password]',password);
+    await page.click('#login-form [type=submit]');
+    await page.waitForSelector('body:not([aria-busy])',{state:'attached'});
+    return page;
+  }
+  const admin=await login('admin@conferencia.local');
+  await admin.click('#admin-nav');
+  await admin.fill('#user-form [name=email]',email);
+  await admin.fill('#user-form [name=password]',password);
+  await admin.selectOption('#user-form [name=role]','counter');
+  await admin.click('#user-form button');
+  const row=admin.locator('#users .label-row').filter({hasText:email});
+  await expect(row).toContainText('Conferente');
+  await row.locator('[data-preview]').click();
+  await expect(admin.locator('#preview-notice')).toContainText(email);
+  await expect(admin.locator('#count-empty')).toBeVisible();
+  await admin.click('#preview-end');
+  await expect(admin.locator('#stock')).toBeHidden();
+  const a=await login(email,true);
+  await expect(a.locator('#count-empty')).toBeVisible();
+  await expect(a.locator('#workspace')).toBeHidden();
+  await expect(a.locator('#stock-navigation')).toBeHidden();
+  await expect(a.locator('#nf-navigation')).toBeHidden();
+  await a.keyboard.press('Escape');
+  await expect(a.locator('#stock')).toBeVisible();
+  for(const url of ['state','users','inventory','units','dashboard','labels','count-preview/'+await row.locator('[data-preview]').getAttribute('data-preview')]){
+    expect((await a.request.get('/api/'+url)).status()).toBe(403);
+  }
+  await admin.click('#stock-link');
+  await admin.click('#ov-new');
+  await admin.fill('#stock-create [name=name]','Exclusivo');
+  await admin.setInputFiles('#stock-create [type=file]','public/modelo-estoque.csv');
+  await admin.click('#stock-create button');
+  await admin.click('#team > summary');
+  const person=admin.locator('#team-people label').filter({hasText:email}).locator('input');
+  await person.check();
+  const id=await person.inputValue(),inventory=await admin.inputValue('#stock-list');
+  await admin.click('#team-start');
+  await admin.click('#stock-accept');
+  await expect(admin.locator('#team-result')).toContainText('2 tarefas');
+  await admin.selectOption('#team-preview-person',id);
+  await admin.click('#team-preview');
+  await expect(admin.locator('#count-progress')).toContainText('0 de 2');
+  async function count(p){
+    await p.fill('#count-scan input','1097013M1');
+    await p.press('#count-scan input','Enter');
+    await p.fill('#count-confirm [name=amount]','10');
+    await p.click('#count-save');
+    await expect(p.locator('#count-progress')).toContainText('1 de 2');
+  }
+  await count(admin);
+  await expect(admin.locator('#count-msg')).toContainText('Simula');
+  await admin.click('#preview-end');
+  await expect(admin.locator('#team > summary')).toContainText('0/2');
+  expect((await (await a.request.get('/api/my-counts/'+inventory)).json()).filter(i=>i.verified_at)).toHaveLength(0);
+  await a.reload();
+  await expect(a.locator('#count-progress')).toContainText('0 de 2');
+  const mobileAdmin=await login('admin@conferencia.local',true);
+  await mobileAdmin.click('#my-counts-open');
+  await expect(mobileAdmin.locator('#app-preview')).toBeVisible();
+  await expect(mobileAdmin.locator('#count-empty')).toBeVisible();
+  await expect(mobileAdmin.locator('#app-preview-user option').nth(1)).toContainText(email);
+  await mobileAdmin.selectOption('#app-preview-user',id);
+  await mobileAdmin.click('#app-preview-start');
+  await expect(mobileAdmin.locator('#preview-person')).toContainText(email);
+  await expect(mobileAdmin.locator('#count-progress')).toContainText('0 de 2');
+  await count(mobileAdmin);
+  await expect(mobileAdmin.locator('#count-msg')).toContainText('Simula');
+  await mobileAdmin.click('#preview-end');
+  await expect(mobileAdmin.locator('#app-preview')).toBeVisible();
+  await expect(mobileAdmin.locator('#stock-management')).toBeHidden();
+  await mobileAdmin.click('#return-nf');
+  await expect(mobileAdmin.locator('#nf-navigation')).toBeVisible();
+  await mobileAdmin.close();
+  expect((await a.request.get('/api/count-preview-options')).status()).toBe(403);
+  expect((await (await a.request.get('/api/my-counts/'+inventory)).json()).filter(i=>i.verified_at)).toHaveLength(0);
+  await count(a);
+  await admin.click('#team-refresh');
+  await expect(admin.locator('#team > summary')).toContainText('1/2');
+  await a.click('#stock-dismiss');
+  await expect(a.locator('#login')).toBeVisible();
+  await expect(a.locator('#workspace')).toBeHidden();
+  await admin.close();await a.close();
+});
